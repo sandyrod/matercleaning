@@ -1,0 +1,1688 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mater Cleaning Services</title>
+  <meta name="description" content="Professional house, office, restaurant and commercial cleaning services in the U.S.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Urbanist:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a4e79;
+      --ocean: #1278c9;
+      --sky: #38a4e8;
+      --mint: #85c73d;
+      --light: #edf7fb;
+      --paper: #ffffff;
+      --ink: #163146;
+      --muted: #5d7487;
+      --ring: rgba(18, 120, 201, 0.25);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-soft: 0 20px 60px rgba(8, 47, 77, 0.14);
+      --shadow-card: 0 14px 32px rgba(7, 56, 92, 0.12);
+      --container: min(1160px, 92vw);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Urbanist", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(56, 164, 232, 0.20), transparent 32%),
+        radial-gradient(circle at 92% 10%, rgba(133, 199, 61, 0.18), transparent 26%),
+        linear-gradient(160deg, #f4fbff 0%, #ecf5fb 55%, #f7fbfd 100%);
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 360px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(18px);
+      opacity: 0.28;
+    }
+
+    body::before {
+      right: -140px;
+      top: -90px;
+      background: radial-gradient(circle, var(--sky), transparent 65%);
+    }
+
+    body::after {
+      left: -160px;
+      bottom: -140px;
+      background: radial-gradient(circle, var(--mint), transparent 62%);
+    }
+
+    .container {
+      width: var(--container);
+      margin: 0 auto;
+    }
+
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 164, 232, 0.2), transparent 35%),
+        radial-gradient(circle at 80% 78%, rgba(133, 199, 61, 0.18), transparent 30%),
+        linear-gradient(155deg, #f4fbff 0%, #e8f4fb 55%, #eef8ff 100%);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .preloader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-card {
+      position: relative;
+      width: min(360px, 82vw);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(10, 74, 114, 0.16);
+      box-shadow: 0 24px 44px rgba(6, 56, 91, 0.16);
+      padding: 24px 22px 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .preloader-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 5%, rgba(255, 255, 255, 0.7) 40%, transparent 72%);
+      transform: translateX(-120%);
+      animation: shimmer 2.1s linear infinite;
+    }
+
+    .loader-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      box-shadow: 0 14px 26px rgba(7, 60, 98, 0.2);
+      margin-bottom: 14px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .loader-title {
+      font-family: "Sora", sans-serif;
+      color: var(--navy);
+      font-size: 1.18rem;
+      margin-bottom: 5px;
+    }
+
+    .loader-text {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .loader-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(9, 73, 113, 0.12);
+      overflow: hidden;
+    }
+
+    .loader-bar {
+      height: 100%;
+      width: 45%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--ocean), var(--mint));
+      animation: barMove 1.7s ease-in-out infinite;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(12, 77, 122, 0.09);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 82px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover {
+      transform: translateY(-1px);
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(219, 239, 252, 0.9));
+      box-shadow:
+        0 14px 26px rgba(7, 58, 93, 0.2),
+        inset 0 0 0 1px rgba(10, 75, 116, 0.2);
+    }
+
+    .brand-mark img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 2px solid rgba(18, 120, 201, 0.26);
+      box-shadow: 0 9px 14px rgba(0, 61, 106, 0.2);
+      background: #fff;
+    }
+
+    .brand-text {
+      font-family: "Sora", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.1;
+      color: #07385b;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .brand-text span {
+      display: block;
+      color: var(--ocean);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.25px;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--ocean);
+    }
+
+    .lang {
+      border: 1px solid rgba(9, 71, 113, 0.18);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #fff;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--paper);
+      border: 1px solid rgba(9, 71, 113, 0.18);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-btn[aria-expanded="true"] {
+      background: rgba(18, 120, 201, 0.12);
+      border-color: rgba(10, 78, 121, 0.38);
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--navy);
+      position: relative;
+    }
+
+    .menu-btn span::before,
+    .menu-btn span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 2px;
+      background: var(--navy);
+    }
+
+    .menu-btn span::before { top: -6px; }
+    .menu-btn span::after { top: 6px; }
+
+    .hero {
+      padding: 72px 0 46px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--navy);
+      background: rgba(18, 120, 201, 0.1);
+      border: 1px solid rgba(18, 120, 201, 0.2);
+      border-radius: 999px;
+      padding: 7px 14px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 4px rgba(133, 199, 61, 0.2);
+    }
+
+    h1 {
+      font-family: "Sora", sans-serif;
+      font-size: clamp(2rem, 4vw, 3.45rem);
+      line-height: 1.04;
+      letter-spacing: -0.7px;
+      max-width: 12.5ch;
+      margin-bottom: 18px;
+      color: #062f4c;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.65;
+      max-width: 52ch;
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-family: "Sora", sans-serif;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--ocean), var(--navy));
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(8, 72, 122, 0.28);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid rgba(10, 78, 121, 0.18);
+      box-shadow: 0 10px 24px rgba(11, 68, 107, 0.1);
+    }
+
+    .quick-points {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-points li {
+      background: #fff;
+      border: 1px solid rgba(9, 71, 113, 0.12);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      box-shadow: 0 8px 20px rgba(7, 61, 98, 0.06);
+    }
+
+    .hero-media {
+      position: relative;
+      background: linear-gradient(150deg, rgba(18, 120, 201, 0.12), rgba(133, 199, 61, 0.11));
+      border: 1px solid rgba(8, 74, 117, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+      isolation: isolate;
+    }
+
+    .hero-media::before {
+      content: "";
+      position: absolute;
+      inset: -8% auto auto -12%;
+      width: 110px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 164, 232, 0.46), transparent 68%);
+      z-index: -1;
+    }
+
+    .hero-media img {
+      width: 100%;
+      display: block;
+      border-radius: calc(var(--radius-lg) - 8px);
+      object-fit: cover;
+      min-height: 450px;
+      max-height: 560px;
+      box-shadow: 0 20px 45px rgba(12, 68, 106, 0.18);
+    }
+
+    .hero-badge {
+      position: absolute;
+      right: -10px;
+      bottom: 22px;
+      background: #fff;
+      border: 1px solid rgba(10, 72, 113, 0.16);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-card);
+      width: min(220px, 80%);
+    }
+
+    .hero-badge strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .hero-badge span {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 54px 0;
+    }
+
+    section[id] {
+      scroll-margin-top: 98px;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-head h2 {
+      font-family: "Sora", sans-serif;
+      font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+      color: #07375b;
+      max-width: 16ch;
+      line-height: 1.12;
+    }
+
+    .section-head p {
+      max-width: 54ch;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(10, 75, 119, 0.12);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 38px rgba(9, 66, 104, 0.17);
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(18, 120, 201, 0.14), rgba(133, 199, 61, 0.17));
+      color: var(--navy);
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .service-card h3 {
+      font-family: "Sora", sans-serif;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: #0a3d62;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      line-height: 1.56;
+      font-size: 0.96rem;
+    }
+
+    .slider-wrap {
+      background: linear-gradient(180deg, rgba(10, 78, 121, 0.09), rgba(19, 121, 202, 0.07));
+      border: 1px solid rgba(9, 72, 112, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.52s cubic-bezier(0.55, 0.08, 0.21, 0.98);
+    }
+
+    .slide {
+      min-width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      background: #fff;
+    }
+
+    .slide figure {
+      min-height: 290px;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-copy {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .slide-copy h3 {
+      font-family: "Sora", sans-serif;
+      font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .slide-copy p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .slider-controls {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .control-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(9, 69, 109, 0.17);
+      background: #fff;
+      color: var(--navy);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .circle-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(56, 164, 232, 0.12);
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(9, 69, 109, 0.26);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .dot.active {
+      background: var(--ocean);
+      transform: scale(1.2);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 250px;
+      border: 1px solid rgba(8, 71, 112, 0.14);
+      box-shadow: 0 18px 34px rgba(6, 57, 93, 0.13);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .portfolio-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 14px;
+      color: #fff;
+      background: linear-gradient(180deg, transparent, rgba(4, 39, 64, 0.84));
+    }
+
+    .portfolio-caption strong {
+      display: block;
+      font-family: "Sora", sans-serif;
+      font-size: 1rem;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .portfolio-caption span {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(8, 70, 111, 0.12);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .metric {
+      border-radius: var(--radius-sm);
+      background: linear-gradient(165deg, #fff, #eef8ff);
+      border: 1px solid rgba(9, 71, 112, 0.12);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .metric strong {
+      display: block;
+      font-family: "Sora", sans-serif;
+      color: var(--navy);
+      font-size: 1.36rem;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .testimonial {
+      background: #fff;
+      border: 1px solid rgba(10, 74, 114, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(6, 56, 93, 0.08);
+    }
+
+    .testimonial p {
+      color: #345469;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .testimonial strong {
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .contact {
+      padding-top: 64px;
+      padding-bottom: 62px;
+    }
+
+    .contact-card {
+      background: linear-gradient(145deg, #fefefe, #eef6fd);
+      border: 1px solid rgba(7, 66, 104, 0.13);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+
+    .contact h2 {
+      font-family: "Sora", sans-serif;
+      color: #06365a;
+      margin-bottom: 10px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .contact-list li {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: #24495f;
+      font-weight: 600;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 700;
+      background: linear-gradient(150deg, var(--ocean), var(--navy));
+      box-shadow: 0 10px 20px rgba(7, 65, 103, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .socials a:hover {
+      transform: translateY(-2px);
+    }
+
+    .socials a svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .contact form {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid rgba(10, 73, 111, 0.2);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 13px;
+      font: inherit;
+      color: #14364d;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field:focus {
+      border-color: var(--ocean);
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+
+    textarea.field {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    footer {
+      border-top: 1px solid rgba(10, 74, 114, 0.12);
+      padding: 20px 0 24px;
+      color: #3b5f76;
+      font-size: 0.95rem;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.07s; }
+    .delay-2 { animation-delay: 0.15s; }
+    .delay-3 { animation-delay: 0.24s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shimmer {
+      to {
+        transform: translateX(120%);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes barMove {
+      0% { transform: translateX(-130%); }
+      60% { transform: translateX(140%); }
+      100% { transform: translateX(140%); }
+    }
+
+    @media (max-width: 1060px) {
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-grid,
+      .split,
+      .contact-card,
+      .slide {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .slide figure {
+        min-height: 230px;
+      }
+
+      .hero-badge {
+        right: 12px;
+      }
+
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      nav {
+        position: fixed;
+        top: 82px;
+        left: 0;
+        right: 0;
+        max-height: calc(100dvh - 82px);
+        overflow-y: auto;
+        background: rgba(255, 255, 255, 0.97);
+        border-bottom: 1px solid rgba(8, 69, 109, 0.12);
+        box-shadow: 0 14px 28px rgba(6, 55, 90, 0.12);
+        transform: translateY(-120%);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.26s ease, opacity 0.2s ease, visibility 0.2s ease;
+      }
+
+      nav.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 4vw 20px;
+        gap: 14px;
+      }
+
+      nav ul li {
+        width: 100%;
+      }
+
+      nav a {
+        display: block;
+        width: 100%;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(9, 70, 111, 0.08);
+      }
+
+      .lang {
+        margin-left: auto;
+      }
+
+      .brand {
+        gap: 11px;
+      }
+
+      .brand-mark {
+        width: 68px;
+        height: 68px;
+      }
+
+      .brand-mark img {
+        width: 55px;
+        height: 55px;
+      }
+
+      .brand-text {
+        font-size: 0.98rem;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .topbar-inner {
+        min-height: 72px;
+      }
+
+      nav {
+        top: 72px;
+        max-height: calc(100dvh - 72px);
+      }
+
+      .brand-mark {
+        width: 60px;
+        height: 60px;
+      }
+
+      .brand-mark img {
+        width: 49px;
+        height: 49px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-text {
+        font-size: 0.9rem;
+      }
+
+      .brand-text span {
+        font-size: 0.7rem;
+      }
+
+      h1 {
+        margin-bottom: 14px;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .services-grid,
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .slider-wrap,
+      .panel,
+      .contact-card {
+        padding: 18px;
+      }
+
+      .slide-copy {
+        padding: 18px;
+      }
+
+      .slider-controls {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-card">
+      <img class="loader-logo" src="imgs/logo.png" alt="Mater logo">
+      <h2 class="loader-title">Mater Cleaning Services</h2>
+      <p class="loader-text" data-i18n="loaderText">Preparing your clean experience...</p>
+      <div class="loader-track" role="presentation">
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">
+          <img src="imgs/logo.png" alt="Mater logo">
+        </span>
+        <div class="brand-text">Mater
+          <span data-i18n="brandSub">Cleaning Services</span>
+        </div>
+      </a>
+
+      <div class="nav-wrap">
+        <button class="menu-btn" aria-label="Open menu" aria-controls="siteNav" aria-expanded="false" id="menuBtn"><span></span></button>
+        <nav id="siteNav">
+          <ul>
+            <li><a href="#home" data-i18n="navHome">Home</a></li>
+            <li><a href="#services" data-i18n="navServices">Services</a></li>
+            <li><a href="#highlights" data-i18n="navHighlights">Highlights</a></li>
+            <li><a href="#portfolio" data-i18n="navPortfolio">Portfolio</a></li>
+            <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+          </ul>
+        </nav>
+        <select class="lang" id="langSwitcher" aria-label="Language switcher">
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="fade-up">
+          <div class="eyebrow" data-i18n="eyebrow">Trusted Cleaning Team</div>
+          <h1 data-i18n="heroTitle">Clean space, clear mind, better life.</h1>
+          <p data-i18n="heroText">Professional residential and commercial cleaning in the U.S. We bring consistency, speed, and spotless detail to every visit.</p>
+          <div class="cta-row">
+            <a href="tel:+16785169557" class="btn btn-primary" data-i18n="callBtn">Call now</a>
+            <a href="#contact" class="btn btn-secondary" data-i18n="quoteBtn">Request a free quote</a>
+          </div>
+          <ul class="quick-points">
+            <li data-i18n="chip1">Insured team</li>
+            <li data-i18n="chip2">Flexible schedule</li>
+            <li data-i18n="chip3">Eco-friendly products</li>
+          </ul>
+        </div>
+
+        <div class="hero-media fade-up delay-2">
+          <img src="imgs/info.jpg" alt="Mater cleaning visual">
+          <div class="hero-badge">
+            <strong data-i18n="badgeTitle">+450 Clients</strong>
+            <span data-i18n="badgeText">Consistent quality and trusted routines every week.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head fade-up">
+          <h2 data-i18n="servicesTitle">Cleaning that feels premium, reliable and human.</h2>
+          <p data-i18n="servicesText">From apartments to offices, we build custom routines based on your space, your timeline, and your priorities.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card fade-up delay-1">
+            <div class="service-icon">H</div>
+            <h3 data-i18n="service1Title">House Cleaning</h3>
+            <p data-i18n="service1Text">Deep and recurring home cleaning with close attention to kitchens, bathrooms, floors and details.</p>
+          </article>
+
+          <article class="service-card fade-up delay-2">
+            <div class="service-icon">O</div>
+            <h3 data-i18n="service2Title">Office Care</h3>
+            <p data-i18n="service2Text">Workspaces that feel fresh every day, helping your team focus better and welcome clients confidently.</p>
+          </article>
+
+          <article class="service-card fade-up delay-3">
+            <div class="service-icon">R</div>
+            <h3 data-i18n="service3Title">Restaurant Support</h3>
+            <p data-i18n="service3Text">Sanitized surfaces, cleaner service zones and polished presentation for your guests and staff.</p>
+          </article>
+
+          <article class="service-card fade-up delay-1">
+            <div class="service-icon">C</div>
+            <h3 data-i18n="service4Title">Commercial Spaces</h3>
+            <p data-i18n="service4Text">Tailored maintenance plans for stores, studios and shared buildings with flexible time slots.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights">
+      <div class="container">
+        <div class="section-head fade-up">
+          <h2 data-i18n="sliderTitle">A simple process, beautiful results.</h2>
+          <p data-i18n="sliderText">A quick look at our style, standards and day-to-day execution with a clean, efficient workflow.</p>
+        </div>
+
+        <div class="slider-wrap fade-up delay-1">
+          <div class="slider" id="slider">
+            <div class="slides" id="slides">
+              <article class="slide">
+                <figure>
+                  <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1200&q=80" alt="Modern living room cleaning">
+                </figure>
+                <div class="slide-copy">
+                  <h3 data-i18n="slide1Title">Detailed home reset</h3>
+                  <p data-i18n="slide1Text">We focus on high-touch zones, dust control and shine details so your home feels calm and renewed.</p>
+                </div>
+              </article>
+
+              <article class="slide">
+                <figure>
+                  <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80" alt="Office cleaning service">
+                </figure>
+                <div class="slide-copy">
+                  <h3 data-i18n="slide2Title">Professional office rhythm</h3>
+                  <p data-i18n="slide2Text">Consistent checklists and discreet scheduling keep your operation clean without interrupting your business.</p>
+                </div>
+              </article>
+
+              <article class="slide">
+                <figure>
+                  <img src="imgs/arte.png" alt="Mater branded service visual">
+                </figure>
+                <div class="slide-copy">
+                  <h3 data-i18n="slide3Title">Brand-level care in every visit</h3>
+                  <p data-i18n="slide3Text">Our team works with pride, punctuality and quality standards that make your space stand out.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="slider-controls">
+            <div class="control-btns">
+              <button class="circle-btn" id="prevBtn" aria-label="Previous slide">&#8592;</button>
+              <button class="circle-btn" id="nextBtn" aria-label="Next slide">&#8594;</button>
+            </div>
+            <div class="dots" id="dots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head fade-up">
+          <h2 data-i18n="portfolioTitle">Portfolio of recent transformations.</h2>
+          <p data-i18n="portfolioText">A visual sample of spaces we cleaned and elevated. You can swap these images with your own completed jobs anytime.</p>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="portfolio-item fade-up delay-1">
+            <img src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=900&q=80" alt="Kitchen deep cleaning result">
+            <div class="portfolio-caption">
+              <strong data-i18n="port1Title">Kitchen Deep Clean</strong>
+              <span data-i18n="port1Text">Before and after sparkle in less than 3 hours.</span>
+            </div>
+          </article>
+
+          <article class="portfolio-item fade-up delay-2">
+            <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=900&q=80" alt="Living room cleaning result">
+            <div class="portfolio-caption">
+              <strong data-i18n="port2Title">Living Room Refresh</strong>
+              <span data-i18n="port2Text">Dust-free surfaces and polished floors.</span>
+            </div>
+          </article>
+
+          <article class="portfolio-item fade-up delay-3">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Bathroom sanitization result">
+            <div class="portfolio-caption">
+              <strong data-i18n="port3Title">Bathroom Sanitization</strong>
+              <span data-i18n="port3Text">Hygiene-focused treatment for a spotless finish.</span>
+            </div>
+          </article>
+
+          <article class="portfolio-item fade-up delay-1">
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80" alt="Office cleaning result">
+            <div class="portfolio-caption">
+              <strong data-i18n="port4Title">Office Reset</strong>
+              <span data-i18n="port4Text">Daily maintenance plan for busy teams.</span>
+            </div>
+          </article>
+
+          <article class="portfolio-item fade-up delay-2">
+            <img src="https://images.unsplash.com/photo-1464890100898-a385f744067f?auto=format&fit=crop&w=900&q=80" alt="Dining area cleaning result">
+            <div class="portfolio-caption">
+              <strong data-i18n="port5Title">Dining Area Detail</strong>
+              <span data-i18n="port5Text">Spotless setup ready for family or guests.</span>
+            </div>
+          </article>
+
+          <article class="portfolio-item fade-up delay-3">
+            <img src="imgs/info.jpg" alt="Mater service branding visual">
+            <div class="portfolio-caption">
+              <strong data-i18n="port6Title">Mater Signature Service</strong>
+              <span data-i18n="port6Text">Reliable cleaning standards with brand pride.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container split">
+        <article class="panel fade-up">
+          <h2 data-i18n="whyTitle">Why clients stay with Mater</h2>
+          <p data-i18n="whyText">We combine trained professionals, clear communication and flexible plans to deliver spotless spaces week after week.</p>
+          <div class="metrics">
+            <div class="metric">
+              <strong>98%</strong>
+              <span data-i18n="metric1">Client retention</span>
+            </div>
+            <div class="metric">
+              <strong>24h</strong>
+              <span data-i18n="metric2">Fast response</span>
+            </div>
+            <div class="metric">
+              <strong>5*</strong>
+              <span data-i18n="metric3">Average reviews</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel fade-up delay-1">
+          <h2 data-i18n="testTitle">What people are saying</h2>
+          <div class="testimonials">
+            <div class="testimonial">
+              <p data-i18n="test1">"Always on time and everything smells fresh. Their kitchen deep-clean is amazing."</p>
+              <strong>Emma R. - Atlanta, GA</strong>
+            </div>
+            <div class="testimonial">
+              <p data-i18n="test2">"We hired them for our small office and now the whole team notices the difference."</p>
+              <strong>Mark D. - Marietta, GA</strong>
+            </div>
+            <div class="testimonial">
+              <p data-i18n="test3">"Reliable, kind and super detailed. Highly recommended for busy families."</p>
+              <strong>Sofia L. - Roswell, GA</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-card fade-up">
+        <div>
+          <h2 data-i18n="contactTitle">Ready for a cleaner space?</h2>
+          <p data-i18n="contactText">Tell us what you need and we will suggest the best plan for your home or business.</p>
+          <ul class="contact-list">
+            <li><span>Phone:</span> <a href="tel:+16785169557">678-516-9557</a></li>
+            <li><span>Alt:</span> <a href="tel:+14704217270">(470) 421-7270</a></li>
+            <li><span>Email:</span> <a href="mailto:hello@matercleaning.com">hello@matercleaning.com</a></li>
+          </ul>
+          <div class="socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.17 8.44 9.94v-7.03H7.9V12.1h2.54V9.91c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.48H15.2c-1.24 0-1.63.77-1.63 1.56v1.86h2.78l-.44 2.87h-2.34V22c4.78-.77 8.43-4.92 8.43-9.94z"/>
+              </svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm10.25 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+            <a href="https://wa.me/16785169557" target="_blank" rel="noopener" aria-label="WhatsApp">wa</a>
+          </div>
+        </div>
+
+        <form>
+          <input class="field" type="text" data-i18n-placeholder="formName" placeholder="Your name" required>
+          <input class="field" type="tel" data-i18n-placeholder="formPhone" placeholder="Phone number" required>
+          <input class="field" type="email" data-i18n-placeholder="formEmail" placeholder="Email address" required>
+          <select class="field" aria-label="Service type">
+            <option data-i18n="opt1">House Cleaning</option>
+            <option data-i18n="opt2">Office Cleaning</option>
+            <option data-i18n="opt3">Restaurant Cleaning</option>
+            <option data-i18n="opt4">Commercial Space</option>
+          </select>
+          <textarea class="field" data-i18n-placeholder="formMessage" placeholder="Tell us about your space"></textarea>
+          <button class="btn btn-primary" type="submit" data-i18n="formBtn">Send request</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span data-i18n="footerText">Mater Cleaning Services. Clean space, clear mind.</span>
+    </div>
+  </footer>
+
+  <script>
+    const langSwitcher = document.getElementById("langSwitcher");
+    const i18nNodes = document.querySelectorAll("[data-i18n]");
+    const i18nPlaceholders = document.querySelectorAll("[data-i18n-placeholder]");
+
+    const dictionary = {
+      en: {
+        brandSub: "Cleaning Services",
+        navHome: "Home",
+        navServices: "Services",
+        navHighlights: "Highlights",
+        navPortfolio: "Portfolio",
+        navContact: "Contact",
+        loaderText: "Preparing your clean experience...",
+        eyebrow: "Trusted Cleaning Team",
+        heroTitle: "Clean space, clear mind, better life.",
+        heroText: "Professional residential and commercial cleaning in the U.S. We bring consistency, speed, and spotless detail to every visit.",
+        callBtn: "Call now",
+        quoteBtn: "Request a free quote",
+        chip1: "Insured team",
+        chip2: "Flexible schedule",
+        chip3: "Eco-friendly products",
+        badgeTitle: "+450 Clients",
+        badgeText: "Consistent quality and trusted routines every week.",
+        servicesTitle: "Cleaning that feels premium, reliable and human.",
+        servicesText: "From apartments to offices, we build custom routines based on your space, your timeline, and your priorities.",
+        service1Title: "House Cleaning",
+        service1Text: "Deep and recurring home cleaning with close attention to kitchens, bathrooms, floors and details.",
+        service2Title: "Office Care",
+        service2Text: "Workspaces that feel fresh every day, helping your team focus better and welcome clients confidently.",
+        service3Title: "Restaurant Support",
+        service3Text: "Sanitized surfaces, cleaner service zones and polished presentation for your guests and staff.",
+        service4Title: "Commercial Spaces",
+        service4Text: "Tailored maintenance plans for stores, studios and shared buildings with flexible time slots.",
+        sliderTitle: "A simple process, beautiful results.",
+        sliderText: "A quick look at our style, standards and day-to-day execution with a clean, efficient workflow.",
+        portfolioTitle: "Portfolio of recent transformations.",
+        portfolioText: "A visual sample of spaces we cleaned and elevated. You can swap these images with your own completed jobs anytime.",
+        port1Title: "Kitchen Deep Clean",
+        port1Text: "Before and after sparkle in less than 3 hours.",
+        port2Title: "Living Room Refresh",
+        port2Text: "Dust-free surfaces and polished floors.",
+        port3Title: "Bathroom Sanitization",
+        port3Text: "Hygiene-focused treatment for a spotless finish.",
+        port4Title: "Office Reset",
+        port4Text: "Daily maintenance plan for busy teams.",
+        port5Title: "Dining Area Detail",
+        port5Text: "Spotless setup ready for family or guests.",
+        port6Title: "Mater Signature Service",
+        port6Text: "Reliable cleaning standards with brand pride.",
+        slide1Title: "Detailed home reset",
+        slide1Text: "We focus on high-touch zones, dust control and shine details so your home feels calm and renewed.",
+        slide2Title: "Professional office rhythm",
+        slide2Text: "Consistent checklists and discreet scheduling keep your operation clean without interrupting your business.",
+        slide3Title: "Brand-level care in every visit",
+        slide3Text: "Our team works with pride, punctuality and quality standards that make your space stand out.",
+        whyTitle: "Why clients stay with Mater",
+        whyText: "We combine trained professionals, clear communication and flexible plans to deliver spotless spaces week after week.",
+        metric1: "Client retention",
+        metric2: "Fast response",
+        metric3: "Average reviews",
+        testTitle: "What people are saying",
+        test1: "\"Always on time and everything smells fresh. Their kitchen deep-clean is amazing.\"",
+        test2: "\"We hired them for our small office and now the whole team notices the difference.\"",
+        test3: "\"Reliable, kind and super detailed. Highly recommended for busy families.\"",
+        contactTitle: "Ready for a cleaner space?",
+        contactText: "Tell us what you need and we will suggest the best plan for your home or business.",
+        formName: "Your name",
+        formPhone: "Phone number",
+        formEmail: "Email address",
+        formMessage: "Tell us about your space",
+        formBtn: "Send request",
+        opt1: "House Cleaning",
+        opt2: "Office Cleaning",
+        opt3: "Restaurant Cleaning",
+        opt4: "Commercial Space",
+        footerText: "Mater Cleaning Services. Clean space, clear mind."
+      },
+      es: {
+        brandSub: "Servicios de Limpieza",
+        navHome: "Inicio",
+        navServices: "Servicios",
+        navHighlights: "Destacados",
+        navPortfolio: "Portafolio",
+        navContact: "Contacto",
+        loaderText: "Preparando tu experiencia de limpieza...",
+        eyebrow: "Equipo de limpieza confiable",
+        heroTitle: "Espacio limpio, mente clara, mejor vida.",
+        heroText: "Limpieza profesional residencial y comercial en Estados Unidos. Llevamos constancia, rapidez y detalle impecable en cada visita.",
+        callBtn: "Llamar ahora",
+        quoteBtn: "Solicitar cotizacion",
+        chip1: "Equipo asegurado",
+        chip2: "Horario flexible",
+        chip3: "Productos eco-friendly",
+        badgeTitle: "+450 Clientes",
+        badgeText: "Calidad constante y rutinas confiables cada semana.",
+        servicesTitle: "Limpieza premium, confiable y humana.",
+        servicesText: "Desde apartamentos hasta oficinas, creamos rutinas segun tu espacio, tu tiempo y tus prioridades.",
+        service1Title: "Limpieza de casas",
+        service1Text: "Limpieza profunda y recurrente del hogar con atencion a cocina, banos, pisos y detalles.",
+        service2Title: "Cuidado de oficinas",
+        service2Text: "Espacios frescos todos los dias para que tu equipo trabaje mejor y reciba clientes con confianza.",
+        service3Title: "Soporte para restaurantes",
+        service3Text: "Superficies sanitizadas, zonas de servicio limpias y mejor presentacion para clientes y personal.",
+        service4Title: "Espacios comerciales",
+        service4Text: "Planes de mantenimiento para tiendas, estudios y edificios compartidos con horarios flexibles.",
+        sliderTitle: "Proceso simple, resultados hermosos.",
+        sliderText: "Una mirada rapida a nuestro estilo, estandares y ejecucion diaria con un flujo limpio y eficiente.",
+        portfolioTitle: "Portafolio de transformaciones recientes.",
+        portfolioText: "Una muestra visual de espacios que limpiamos y elevamos. Puedes cambiar estas imagenes por tus propios trabajos realizados.",
+        port1Title: "Limpieza profunda de cocina",
+        port1Text: "Brillo total en menos de 3 horas.",
+        port2Title: "Renovacion de sala",
+        port2Text: "Superficies sin polvo y pisos pulidos.",
+        port3Title: "Sanitizacion de bano",
+        port3Text: "Tratamiento enfocado en higiene y acabado impecable.",
+        port4Title: "Reset de oficina",
+        port4Text: "Plan diario de mantenimiento para equipos ocupados.",
+        port5Title: "Detalle de comedor",
+        port5Text: "Ambiente impecable para familia o invitados.",
+        port6Title: "Servicio firma Mater",
+        port6Text: "Estandares confiables con orgullo de marca.",
+        slide1Title: "Reinicio detallado del hogar",
+        slide1Text: "Nos enfocamos en zonas de alto contacto, control de polvo y brillo para renovar tu casa.",
+        slide2Title: "Ritmo profesional de oficina",
+        slide2Text: "Listas de control constantes y horarios discretos para mantener limpio sin interrumpir tu negocio.",
+        slide3Title: "Cuidado de marca en cada visita",
+        slide3Text: "Trabajamos con orgullo, puntualidad y calidad para que tu espacio destaque.",
+        whyTitle: "Por que los clientes se quedan con Mater",
+        whyText: "Combinamos profesionales capacitados, comunicacion clara y planes flexibles para mantener impecable tu espacio.",
+        metric1: "Retencion de clientes",
+        metric2: "Respuesta rapida",
+        metric3: "Promedio de resenas",
+        testTitle: "Lo que dicen nuestros clientes",
+        test1: "\"Siempre llegan puntuales y todo queda fresco. La limpieza profunda de cocina es increible.\"",
+        test2: "\"Los contratamos para nuestra oficina y todo el equipo nota la diferencia.\"",
+        test3: "\"Confiables, amables y muy detallistas. Recomendados para familias ocupadas.\"",
+        contactTitle: "Listo para un espacio mas limpio?",
+        contactText: "Cuentanos que necesitas y te recomendamos el mejor plan para tu hogar o negocio.",
+        formName: "Tu nombre",
+        formPhone: "Numero de telefono",
+        formEmail: "Correo electronico",
+        formMessage: "Cuentanos sobre tu espacio",
+        formBtn: "Enviar solicitud",
+        opt1: "Limpieza de casas",
+        opt2: "Limpieza de oficinas",
+        opt3: "Limpieza de restaurantes",
+        opt4: "Espacio comercial",
+        footerText: "Mater Servicios de Limpieza. Espacio limpio, mente clara."
+      }
+    };
+
+    function applyLanguage(lang) {
+      const pack = dictionary[lang] || dictionary.en;
+
+      i18nNodes.forEach((node) => {
+        const key = node.getAttribute("data-i18n");
+        if (pack[key]) {
+          node.textContent = pack[key];
+        }
+      });
+
+      i18nPlaceholders.forEach((node) => {
+        const key = node.getAttribute("data-i18n-placeholder");
+        if (pack[key]) {
+          node.setAttribute("placeholder", pack[key]);
+        }
+      });
+
+      document.documentElement.lang = lang;
+      localStorage.setItem("materLang", lang);
+    }
+
+    const savedLang = localStorage.getItem("materLang") || "en";
+    langSwitcher.value = savedLang;
+    applyLanguage(savedLang);
+
+    const preloader = document.getElementById("preloader");
+    window.addEventListener("load", () => {
+      setTimeout(() => preloader.classList.add("hide"), 750);
+    });
+
+    langSwitcher.addEventListener("change", (event) => {
+      applyLanguage(event.target.value);
+    });
+
+    const nav = document.getElementById("siteNav");
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileQuery = window.matchMedia("(max-width: 860px)");
+
+    function setMenuState(isOpen) {
+      nav.classList.toggle("open", isOpen);
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      document.body.classList.toggle("menu-open", isOpen && mobileQuery.matches);
+    }
+
+    menuBtn.addEventListener("click", () => {
+      const open = !nav.classList.contains("open");
+      setMenuState(open);
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuState(false));
+    });
+
+    window.addEventListener("resize", () => {
+      if (!mobileQuery.matches) {
+        setMenuState(false);
+      }
+    });
+
+    const slides = document.getElementById("slides");
+    const slider = document.getElementById("slider");
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const dotsWrap = document.getElementById("dots");
+    const total = slides.children.length;
+    let index = 0;
+    let auto;
+
+    function buildDots() {
+      for (let i = 0; i < total; i += 1) {
+        const dot = document.createElement("button");
+        dot.className = "dot";
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+        dot.addEventListener("click", () => goTo(i));
+        dotsWrap.appendChild(dot);
+      }
+    }
+
+    function updateSlider() {
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      dotsWrap.querySelectorAll(".dot").forEach((d, i) => {
+        d.classList.toggle("active", i === index);
+      });
+    }
+
+    function goTo(i) {
+      index = (i + total) % total;
+      updateSlider();
+    }
+
+    function next() {
+      goTo(index + 1);
+    }
+
+    function prev() {
+      goTo(index - 1);
+    }
+
+    function startAuto() {
+      auto = setInterval(next, 5200);
+    }
+
+    function stopAuto() {
+      clearInterval(auto);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      next();
+      stopAuto();
+      startAuto();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      prev();
+      stopAuto();
+      startAuto();
+    });
+
+    slider.addEventListener("mouseenter", stopAuto);
+    slider.addEventListener("mouseleave", startAuto);
+    slider.addEventListener("touchstart", stopAuto, { passive: true });
+    slider.addEventListener("touchend", startAuto, { passive: true });
+
+    buildDots();
+    updateSlider();
+    startAuto();
+
+    document.querySelector("form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const current = langSwitcher.value;
+      const message = current === "es"
+        ? "Gracias. Hemos recibido tu solicitud y te contactaremos pronto."
+        : "Thank you. We received your request and will contact you soon.";
+      alert(message);
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>
